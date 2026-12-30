@@ -19,6 +19,12 @@ const PILE = [
   ["tfn-missing-1", 68, 57, 31, 4],
 ];
 
+// Phone apps show three screens side by side so they fill the box.
+const SCREENS = {
+  snippet: ["snippet_splash.png", "snippet_onboarding_light.png", "snippet_onboarding_dark_last.png"],
+  tunedin: ["iPhone_13___14_-_1.png", "Home_Page.png", "Feed_Page.png"],
+};
+
 function Poster({ project, size, onOpen }) {
   return (
     <button className={`poster ${size} poster-${project.id}`} style={{ "--ink": project.color }} onClick={onOpen}>
@@ -28,6 +34,10 @@ function Poster({ project, size, onOpen }) {
             {PILE.map(([file, x, y, w, r]) => (
               <img key={file} src={`/images/${file}.jpg`} alt="" loading="lazy" style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, transform: `rotate(${r}deg)` }} />
             ))}
+          </span>
+        ) : SCREENS[project.id] ? (
+          <span className="phones">
+            {SCREENS[project.id].map((file) => <img key={file} src={`/images/${file}`} alt="" loading="lazy" />)}
           </span>
         ) : (
           <img src={project.preview} alt="" loading="lazy" />
@@ -48,7 +58,7 @@ export function Work({ projects, layout, onOpen }) {
     <section id="work" className="work">
       <div className="posters">
         {layout.flatMap((group) => group.ids.map((id) => byId[id] && (
-          <Poster key={id} project={byId[id]} size={id === "firenight" || id === "weeklyweirdo" ? "wide" : group.type === "list" ? "small" : "half"} onOpen={() => onOpen(byId[id])} />
+          <Poster key={id} project={byId[id]} size={id === "firenight" ? "wide" : group.type === "list" ? "small" : "half"} onOpen={() => onOpen(byId[id])} />
         )))}
       </div>
     </section>
