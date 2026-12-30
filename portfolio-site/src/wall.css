@@ -8,7 +8,7 @@
 .masthead nav a[aria-current] { background:#171410; color:#fbf9f2; }
 .masthead a:focus-visible { outline:4px solid #ffd81f; outline-offset:-4px; }
 
-.work { background:#171410; padding:64px 32px 96px; font-family:'DM Sans',sans-serif; }
+.work { background:#FCFBF9; padding:64px 32px 96px; font-family:'DM Sans',sans-serif; }
 .posters { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(2,1fr); gap:40px; }
 .poster { display:flex; flex-direction:column; text-align:left; background:var(--ink); color:#fff; border:10px solid #fbf9f2; padding:0; cursor:pointer; font-family:inherit; transition:transform .18s; }
 .poster:hover, .poster:focus-visible { transform:translateY(-4px); }
