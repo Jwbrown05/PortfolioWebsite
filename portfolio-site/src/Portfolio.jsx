@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { Work as WallWork } from "./Wall";
+import Resume from "./Resume";
 
 // ============================================================
 // JACOB BROWN — UX DESIGN PORTFOLIO
@@ -12,7 +14,7 @@ const IMG = "/images/";
 const HOME_LAYOUT = [
   { type: "featured", ids: ["invictus", "snippet"] },
   { type: "pair", label: "CS + Social Good", ids: ["ocse", "cancerlinc"] },
-  { type: "featured", ids: ["weeklyweirdo"] },
+  { type: "featured", ids: ["firenight", "weeklyweirdo"] },
   { type: "list", label: "More work", ids: ["bua", "tunedin"] },
 ];
 
@@ -22,7 +24,7 @@ const PROJECTS = [
     headline: 'Replaced a spreadsheet workflow with an admin tool for instructors, trainees, and guardians, each with their own access level.',
     title: "Invictus Bakery",
     subtitle: "NYC Nonprofit · Ongoing",
-    role: "UI/UX Designer",
+    role: "Product Manager (started as UI/UX Designer)",
     timeline: "2026 – Present",
     tags: ["Figma", "Admin Tooling", "Access & Permissions", "Contractor Pipeline"],
     color: "#2A6F77",
@@ -32,6 +34,7 @@ const PROJECTS = [
     summary: "Designing an internal operations dashboard for Invictus Bakery, a NYC-based nonprofit that runs baking programs for adults with disabilities — replacing a manual spreadsheet workflow with a proper admin tool, with separate views for instructors, trainees, and guardians.",
     context: "Invictus Bakery needed a way to manage day-to-day operations that didn't rely on passing spreadsheets back and forth. Instructors, trainees, and guardians all needed different levels of access and different information — instructors needed scheduling and roster tools, trainees needed a simple view of their day, and guardians needed visibility without extra functionality they didn't need.",
     process: [
+      { heading: "Stepping Into the PM Role", text: "I started as the designer and took on product management when the Amazon Fellows rolled off. I interviewed staff, admins, and app users, turned their needs into requirements, user stories, and acceptance criteria, and now own the roadmap, backlog, and release planning while coordinating with Amazon Fellows and Qison's dev team.", images: [] },
       { heading: "Mapping Three Portals", text: "Started by scoping what each user type actually needed to see. Instructors needed the most functionality — dashboards, trainee rosters, and scheduling. Trainees needed a simple daily workflow. Guardians needed view-only visibility into their trainee's progress, since parents mainly want to know what's happening without managing anything themselves.", images: [{ src: `${IMG}invictus_portals_overview.png`, caption: "Instructor, Trainee, and Guardian portal overview" }] },
       { heading: "Instructor Dashboard", text: "Built out the instructor dashboard with a calendar, trainee roster, and today's/tomorrow's schedule side by side, then went through several rounds of feedback on information hierarchy and how trainee rows should surface status.", images: [{ src: `${IMG}invictus_instructor_dashboard.png`, caption: "Instructor dashboard iterations with feedback annotations" }] },
       { heading: "Trainee & Guardian Views", text: "Designed a simpler trainee dashboard focused on the day's workflow — what to bake, timers, and their own information — and a guardian dashboard that mirrors it but strips out any editing functionality, since guardian access is meant to be read-only.", images: [{ src: `${IMG}invictus_guardian_dashboard.png`, caption: "Guardian dashboard, view-only by design" }] },
@@ -149,6 +152,30 @@ const PROJECTS = [
     outcome: "Completed the full design from concept through high-fidelity prototype during the App Team apprenticeship program.",
   },
   {
+    id: "firenight",
+    headline: "Turned a weekly backyard fire with friends into a little club, with its own flyers, loyalty cards, and puzzle site.",
+    title: "Thursday Fire Night",
+    subtitle: "Personal Project · Graphic Design",
+    role: "Founder & Designer",
+    timeline: "2026 – Present",
+    tags: ["Graphic Design", "Event Identity", "Print", "Web"],
+    color: "#3B2F16",
+    accent: "#C9A24B",
+    preview: `${IMG}tfn-wants-you.jpg`,
+    banner: { src: `${IMG}tfn-wall.jpg`, alt: "Jacob in front of a wall where Thursday Fire Night is spelled out in loyalty cards" },
+    summary: "I wanted a way for my friends and me to hang around a fire. It turned into a little club, and into my favorite excuse to practice design.",
+    context: "Thursday Fire Night started simple: a fire, my friends, and a night of the week. Then it grew into a little club. Making things for it gave me a reason to design all the time, for an audience I knew, with no brief except making people want to show up. Addresses, contact info, and friends' personal details are blacked out here.",
+    process: [
+      { heading: "A Mark for the Club", text: "The early pieces set up the basics: a two-part flame, a script wordmark, and a gold-on-brown palette that made a backyard hangout feel like it had a membership.", images: [{ src: `${IMG}tfn-first-flyer.jpg`, caption: "An early invite: flame mark, wordmark, and limited spots around the fire", narrow: true }] },
+      { heading: "Loyalty Cards", text: "I made a loyalty card system. Six punches earns a Thursday Fire Night Black Card, and six punches plus a Black Card gets you a trip to Cava with me. It gave people a reason to come back and a physical piece of the club to keep.", images: [{ src: `${IMG}tfn-card-front.jpg`, caption: "Card front" }, { src: `${IMG}tfn-card-back.jpg`, caption: "Card back" }] },
+      { heading: "Running It Like a Product", text: "The club gave me small product problems to solve. Loyalty cards were for getting people to come back, bring-a-friend nights for bringing new people in, and online seat reservations for handling limited spots by the fire.", images: [] },
+      { heading: "A New Look Every Week", text: "Each flyer got to be its own experiment, built around that night's theme: a recruitment poster, a vintage food-ad collage, isometric block type, a photo of our actual fire, and a stripped-down black and white turkey. The name stays the same, so the style is free to change.", layout: "wall", images: [{ src: `${IMG}tfn-sandwich.jpg`, caption: "Sandwich topping night" }, { src: `${IMG}tfn-wants-you.jpg`, caption: "Bring your best controversial opinion" }, { src: `${IMG}tfn-cube.jpg`, caption: "Bring a friend" }, { src: `${IMG}tfn-thanksgiving.jpg`, caption: "Thanksgiving" }, { src: `${IMG}tfn-spooky.jpg`, caption: "Bring one spooky campfire tale" }] },
+      { heading: "Personalized Missing Posters", text: "For a bring-someone-new night, I made regulars their own \"missing person\" poster on a detective corkboard, each with inside jokes and a made-up abduction story. One layout, a different poster for each friend.", layout: "wall", images: [{ src: `${IMG}tfn-missing-1.jpg`, caption: "Personal details redacted" }, { src: `${IMG}tfn-missing-2.jpg`, caption: "Personal details redacted" }, { src: `${IMG}tfn-missing-3.jpg`, caption: "Personal details redacted" }] },
+      { heading: "Taking It Interactive", text: "I also built a scavenger hunt website styled like a late-90s desktop, with a chat window, a notepad, solitaire, and a missing persons board. Guests hunt for the when, where, what, and theme to unlock the flyer, then reserve a seat by the fire.", images: [] },
+    ],
+    outcome: "I got a bunch of messages about how cool the graphic design was. It made my friends feel appreciated, and made the night feel like something put together with real intent. It also gave me steady practice designing for real people who respond right away.",
+  },
+  {
     id: "weeklyweirdo",
     headline: "Built the site from scratch in HTML, CSS, and JavaScript and led the visual identity for UNC's satire paper.",
     title: "The Weekly Weirdo",
@@ -176,19 +203,20 @@ const PROJECTS = [
 // COMPONENTS
 // ============================================================
 
-function ImageGallery({ images }) {
+function ImageGallery({ images, layout }) {
   const [lightbox, setLightbox] = useState(null);
   if (!images || images.length === 0) return null;
+  const isWall = layout === "wall";
   const hasNarrow = images.some((img) => img.narrow);
 
   return (
     <>
-      <div style={{ display: "flex", gap: "12px", flexWrap: hasNarrow ? "nowrap" : "wrap", overflowX: hasNarrow ? "auto" : "visible", padding: "20px 0 8px", WebkitOverflowScrolling: "touch" }}>
+      <div style={isWall ? { columns: "2 240px", columnGap: "12px", padding: "20px 0 8px" } : { display: "flex", gap: "12px", flexWrap: hasNarrow ? "nowrap" : "wrap", overflowX: hasNarrow ? "auto" : "visible", padding: "20px 0 8px", WebkitOverflowScrolling: "touch" }}>
         {images.map((img, i) => (
           <div
             key={i}
             onClick={() => setLightbox(img)}
-            style={{ flex: hasNarrow ? "0 0 auto" : images.length === 1 ? "1 1 100%" : "1 1 calc(50% - 6px)", minWidth: hasNarrow ? "180px" : "auto", maxWidth: hasNarrow ? "220px" : "none", cursor: "pointer", transition: "transform 0.2s" }}
+            style={{ flex: hasNarrow ? "0 0 auto" : images.length === 1 ? "1 1 100%" : "1 1 calc(50% - 6px)", minWidth: hasNarrow ? "180px" : "auto", maxWidth: hasNarrow ? "220px" : "none", cursor: "pointer", transition: "transform 0.2s", breakInside: "avoid", marginBottom: isWall ? "12px" : 0 }}
             onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.01)")}
             onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
           >
@@ -209,107 +237,18 @@ function ImageGallery({ images }) {
   );
 }
 
-function Nav({ activeSection, onNavigate }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  useEffect(() => { const h = () => setScrolled(window.scrollY > 60); window.addEventListener("scroll", h); return () => window.removeEventListener("scroll", h); }, []);
-
+function Masthead({ page }) {
+  const Name = "div";
   return (
-    <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, padding: scrolled ? "12px 32px" : "20px 32px", background: scrolled ? "rgba(252,251,249,0.95)" : "transparent", backdropFilter: scrolled ? "blur(12px)" : "none", borderBottom: scrolled ? "1px solid rgba(0,0,0,0.06)" : "none", transition: "all 0.3s ease", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-      <span onClick={() => onNavigate("hero")} style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "20px", color: "#1a1a1a", cursor: "pointer", letterSpacing: "-0.02em" }}>Jacob Brown</span>
-      <div style={{ display: "flex", gap: "32px", alignItems: "center" }} className="desktop-nav">
-        {["Work", "About", "Contact"].map((item) => (
-          <span key={item} onClick={() => onNavigate(item.toLowerCase())} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", color: activeSection === item.toLowerCase() ? "#1a1a1a" : "#888", cursor: "pointer", letterSpacing: "0.04em", textTransform: "uppercase", fontWeight: 500, transition: "color 0.2s" }}>{item}</span>
+    <header className="masthead">
+      <Name className="name"><a href="#/">Jacob Brown</a></Name>
+      <p>Product management and UX design</p>
+      <nav aria-label="Pages">
+        {[["Work", "#/", "home"], ["About", "#/about", "about"], ["Resume", "#/resume", "resume"]].map(([label, href, id]) => (
+          <a key={id} href={href} aria-current={page === id ? "page" : undefined}>{label}</a>
         ))}
-      </div>
-      <div className="mobile-nav-toggle" onClick={() => setMobileOpen(!mobileOpen)} style={{ display: "none", cursor: "pointer", padding: "8px" }}>
-        <div style={{ width: 20, height: 2, background: "#1a1a1a", marginBottom: 5, transition: "all 0.3s", transform: mobileOpen ? "rotate(45deg) translate(3px,3px)" : "none" }} />
-        <div style={{ width: 20, height: 2, background: "#1a1a1a", marginBottom: 5, opacity: mobileOpen ? 0 : 1, transition: "all 0.3s" }} />
-        <div style={{ width: 20, height: 2, background: "#1a1a1a", transition: "all 0.3s", transform: mobileOpen ? "rotate(-45deg) translate(3px,-3px)" : "none" }} />
-      </div>
-      {mobileOpen && (
-        <div style={{ position: "absolute", top: "100%", left: 0, right: 0, background: "rgba(252,251,249,0.98)", padding: "16px 32px", display: "flex", flexDirection: "column", gap: "16px", borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
-          {["Work", "About", "Contact"].map((item) => (
-            <span key={item} onClick={() => { onNavigate(item.toLowerCase()); setMobileOpen(false); }} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", color: "#1a1a1a", cursor: "pointer", letterSpacing: "0.04em", textTransform: "uppercase", fontWeight: 500 }}>{item}</span>
-          ))}
-        </div>
-      )}
-    </nav>
-  );
-}
-
-function Hero({ onNavigate }) {
-  return (
-    <section id="hero" style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: "120px 32px 80px", maxWidth: "1080px", margin: "0 auto" }}>
-      <div style={{ display: "flex", gap: "56px", flexWrap: "wrap", alignItems: "center", width: "100%" }}>
-        <div style={{ flex: "1 1 460px", minWidth: "280px" }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "13px", color: "#999", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "16px", fontWeight: 500 }}>UX Designer & Developer</p>
-          <h1 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "clamp(36px, 5.6vw, 56px)", color: "#1a1a1a", lineHeight: 1.12, marginBottom: "24px", letterSpacing: "-0.02em", fontWeight: 400 }}>
-            Hi, I'm Jacob Brown.
-          </h1>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "18px", lineHeight: 1.7, color: "#666", maxWidth: "480px", marginBottom: "40px" }}>Computer Science & English student at UNC Chapel Hill. I turn user research into polished interfaces — from wireframes to high-fidelity prototypes.</p>
-          <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-            <button onClick={() => onNavigate("work")} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", padding: "14px 32px", background: "#1a1a1a", color: "#FCFBF9", border: "none", cursor: "pointer" }} onMouseEnter={(e) => (e.target.style.background = "#333")} onMouseLeave={(e) => (e.target.style.background = "#1a1a1a")}>View Work</button>
-            <a href="mailto:fillerjwbrown@gmail.com" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", padding: "14px 32px", background: "transparent", color: "#1a1a1a", border: "1.5px solid #1a1a1a", textDecoration: "none" }}>Get in Touch</a>
-          </div>
-        </div>
-        <div style={{ flex: "0 0 auto", position: "relative", width: "300px", height: "360px", margin: "0 auto" }}>
-          <svg viewBox="0 0 300 300" style={{ position: "absolute", top: "-30px", left: "-40px", width: "220px", height: "220px", zIndex: 0 }}>
-            <path fill="#F6DCD3" d="M150,30 C210,20 270,60 275,130 C280,200 230,260 160,270 C90,280 30,230 25,160 C20,90 90,40 150,30 Z" />
-          </svg>
-          <svg viewBox="0 0 300 300" style={{ position: "absolute", bottom: "-35px", right: "-35px", width: "190px", height: "190px", zIndex: 0 }}>
-            <path fill="#DCE8DE" d="M150,35 C205,25 265,70 270,135 C275,195 220,255 155,265 C95,275 35,225 30,155 C25,90 95,45 150,35 Z" />
-          </svg>
-          <img src="/images/headshot.jpg" alt="Jacob Brown" style={{ position: "relative", zIndex: 1, width: "100%", height: "100%", objectFit: "cover", borderRadius: "20px", boxShadow: "0 20px 50px rgba(0,0,0,0.15)" }} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ProjectCard({ project, index, onClick }) {
-  const [hovered, setHovered] = useState(false);
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold: 0.15 }); if (ref.current) o.observe(ref.current); return () => o.disconnect(); }, []);
-
-  return (
-    <div ref={ref} onClick={onClick} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} style={{ cursor: "pointer", opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(40px)", transition: `opacity 0.6s ease ${index * 0.12}s, transform 0.6s ease ${index * 0.12}s`, marginBottom: "24px" }}>
-      <div style={{ background: project.color, minHeight: "280px", display: "flex", position: "relative", overflow: "hidden", transition: "transform 0.3s ease, box-shadow 0.3s ease", transform: hovered ? "translateY(-4px)" : "none", boxShadow: hovered ? "0 20px 60px rgba(0,0,0,0.15)" : "0 4px 20px rgba(0,0,0,0.06)" }}>
-        {/* Text side */}
-        <div style={{ flex: "1 1 55%", padding: "48px 40px", display: "flex", flexDirection: "column", justifyContent: "flex-end", zIndex: 1 }}>
-          <div style={{ position: "absolute", top: "20px", left: "40px", fontFamily: "'DM Sans', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.4)", letterSpacing: "0.06em", textTransform: "uppercase" }}>{project.role}</div>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "8px" }}>{project.subtitle}</p>
-          <h3 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "clamp(24px, 4vw, 32px)", color: "#fff", fontWeight: 400, marginBottom: "12px" }}>{project.title}</h3>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "15px", color: "rgba(255,255,255,0.7)", lineHeight: 1.6, maxWidth: "500px" }}>{project.summary}</p>
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "20px" }}>
-            {project.tags.map((tag) => (<span key={tag} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.6)", letterSpacing: "0.04em", padding: "4px 10px", border: "1px solid rgba(255,255,255,0.2)", textTransform: "uppercase" }}>{tag}</span>))}
-          </div>
-        </div>
-        {/* Image side */}
-        {project.preview && (
-          <div style={{ flex: "0 0 40%", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px 24px 24px 0", overflow: "hidden" }} className="card-preview">
-            <img
-              src={project.preview}
-              alt={`${project.title} preview`}
-              style={{
-                maxWidth: "100%",
-                maxHeight: "260px",
-                objectFit: "contain",
-                borderRadius: "4px",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
-                transition: "transform 0.4s ease",
-                transform: hovered ? "scale(1.03) translateY(-4px)" : "scale(1)",
-              }}
-            />
-          </div>
-        )}
-        {/* Arrow */}
-        <div style={{ position: "absolute", bottom: "24px", right: "24px", width: "40px", height: "40px", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%", opacity: hovered ? 1 : 0.4, transform: hovered ? "translate(0,0)" : "translate(-4px,4px)", transition: "all 0.3s ease" }}>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 13L13 1M13 1H3M13 1V11" stroke="white" strokeWidth="1.5" /></svg>
-        </div>
-      </div>
-    </div>
+      </nav>
+    </header>
   );
 }
 
@@ -341,6 +280,7 @@ function CaseStudy({ project, onBack, backLabel = "Projects" }) {
           )}
         </div>
       </div>
+      {project.banner && <img src={project.banner.src} alt={project.banner.alt} style={{ display: "block", width: "100%", maxWidth: "900px", margin: "-40px auto 0", boxShadow: "0 20px 60px rgba(0,0,0,0.2)" }} />}
       <div style={{ maxWidth: "800px", margin: "0 auto", padding: "40px 32px", display: "flex", gap: "48px", flexWrap: "wrap", borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
         {[{ label: "Role", value: project.role }, { label: "Timeline", value: project.timeline }, { label: "Tools", value: project.tools || "Figma" }].map((m) => (
           <div key={m.label}>
@@ -360,7 +300,7 @@ function CaseStudy({ project, onBack, backLabel = "Projects" }) {
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", color: "#999", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "6px" }}>Step {i + 1}</p>
             <h3 style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "18px", color: "#1a1a1a", fontWeight: 600, marginBottom: "10px" }}>{step.heading}</h3>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "15px", color: "#666", lineHeight: 1.75 }}>{step.text}</p>
-            <ImageGallery images={step.images} />
+            <ImageGallery images={step.images} layout={step.layout} />
           </div>
         ))}
       </div>
@@ -383,95 +323,10 @@ function CaseStudy({ project, onBack, backLabel = "Projects" }) {
   );
 }
 
-function useReveal() {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold: 0.15 }); if (ref.current) o.observe(ref.current); return () => o.disconnect(); }, []);
-  return [ref, visible];
-}
-
-function HalfCard({ project, index, onClick }) {
-  const [hovered, setHovered] = useState(false);
-  const [ref, visible] = useReveal();
-  return (
-    <div ref={ref} onClick={onClick} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} style={{ flex: "1 1 320px", minWidth: 0, cursor: "pointer", opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(40px)", transition: `opacity 0.6s ease ${index * 0.12}s, transform 0.6s ease ${index * 0.12}s` }}>
-      <div style={{ background: project.color, height: "100%", display: "flex", flexDirection: "column", transition: "transform 0.3s ease, box-shadow 0.3s ease", transform: hovered ? "translateY(-4px)" : "none", boxShadow: hovered ? "0 20px 60px rgba(0,0,0,0.15)" : "0 4px 20px rgba(0,0,0,0.06)" }}>
-        <div style={{ height: "200px", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", overflow: "hidden", background: "rgba(0,0,0,0.12)" }}>
-          <img src={project.preview} alt={`${project.title} preview`} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", borderRadius: "4px", boxShadow: "0 8px 32px rgba(0,0,0,0.3)", transition: "transform 0.4s ease", transform: hovered ? "scale(1.03)" : "scale(1)" }} />
-        </div>
-        <div style={{ padding: "28px 28px 32px", display: "flex", flexDirection: "column", flex: 1 }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "8px" }}>{project.timeline}</p>
-          <h3 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "26px", color: "#fff", fontWeight: 400, marginBottom: "10px" }}>{project.title}</h3>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", color: "rgba(255,255,255,0.72)", lineHeight: 1.6, flex: 1 }}>{project.headline}</p>
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "18px" }}>
-            {project.tags.map((tag) => (<span key={tag} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", color: "rgba(255,255,255,0.6)", letterSpacing: "0.04em", padding: "4px 10px", border: "1px solid rgba(255,255,255,0.2)", textTransform: "uppercase" }}>{tag}</span>))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function RowCard({ project, index, onClick }) {
-  const [hovered, setHovered] = useState(false);
-  const [ref, visible] = useReveal();
-  return (
-    <div ref={ref} onClick={onClick} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} style={{ display: "flex", gap: "20px", alignItems: "center", padding: "18px 16px", borderTop: "1px solid rgba(0,0,0,0.08)", background: hovered ? "#f5f4f0" : "transparent", cursor: "pointer", opacity: visible ? 1 : 0, transition: `background 0.2s, opacity 0.5s ease ${index * 0.08}s` }}>
-      <div style={{ flex: "0 0 96px", height: "68px", background: project.color, display: "flex", alignItems: "center", justifyContent: "center", padding: "6px", overflow: "hidden" }}>
-        <img src={project.preview} alt={`${project.title} preview`} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
-      </div>
-      <div style={{ flex: "1 1 auto", minWidth: 0 }}>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", color: "#999", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "2px" }}>{project.subtitle} · {project.timeline}</p>
-        <h3 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "22px", color: "#1a1a1a", fontWeight: 400, marginBottom: "4px" }}>{project.title}</h3>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", color: "#666", lineHeight: 1.5 }}>{project.headline}</p>
-      </div>
-      <div className="row-tags" style={{ flex: "0 1 200px", display: "flex", gap: "6px", flexWrap: "wrap", justifyContent: "flex-end" }}>
-        {project.tags.slice(0, 2).map((tag) => (<span key={tag} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "10px", color: "#888", letterSpacing: "0.04em", padding: "3px 8px", border: "1px solid rgba(0,0,0,0.12)", textTransform: "uppercase" }}>{tag}</span>))}
-      </div>
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flex: "0 0 auto", opacity: hovered ? 1 : 0.4, transition: "opacity 0.2s" }}><path d="M1 13L13 1M13 1H3M13 1V11" stroke="#1a1a1a" strokeWidth="1.5" /></svg>
-    </div>
-  );
-}
-
-function GroupLabel({ children }) {
-  return <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "13px", color: "#999", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "16px", fontWeight: 500 }}>{children}</p>;
-}
-
-function WorkSection({ onProjectClick }) {
-  const byId = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));
-  return (
-    <section id="work" style={{ padding: "80px 32px", maxWidth: "900px", margin: "0 auto" }}>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "13px", color: "#999", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "12px", fontWeight: 500 }}>Selected Work</p>
-      <h2 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "clamp(28px, 5vw, 40px)", color: "#1a1a1a", marginBottom: "48px", fontWeight: 400, letterSpacing: "-0.02em" }}>Projects</h2>
-      {HOME_LAYOUT.map((group, gi) => {
-        const items = group.ids.map((id) => byId[id]).filter(Boolean);
-        if (group.type === "featured") return items.map((project, i) => (<ProjectCard key={project.id} project={project} index={i} onClick={() => onProjectClick(project)} />));
-        if (group.type === "pair") return (
-          <div key={gi} style={{ marginBottom: "24px" }}>
-            <GroupLabel>{group.label}</GroupLabel>
-            <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
-              {items.map((project, i) => (<HalfCard key={project.id} project={project} index={i} onClick={() => onProjectClick(project)} />))}
-            </div>
-          </div>
-        );
-        return (
-          <div key={gi} style={{ marginTop: "56px" }}>
-            <GroupLabel>{group.label}</GroupLabel>
-            <div style={{ borderBottom: "1px solid rgba(0,0,0,0.08)" }}>
-              {items.map((project, i) => (<RowCard key={project.id} project={project} index={i} onClick={() => onProjectClick(project)} />))}
-            </div>
-          </div>
-        );
-      })}
-    </section>
-  );
-}
-
 function About() {
   const [showLightbox, setShowLightbox] = useState(false);
   return (
     <section id="about" style={{ padding: "80px 32px", maxWidth: "900px", margin: "0 auto" }}>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "13px", color: "#999", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "12px", fontWeight: 500 }}>About</p>
       <h2 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "clamp(28px, 5vw, 40px)", color: "#1a1a1a", marginBottom: "24px", fontWeight: 400 }}>A bit about me</h2>
       <img src="/images/headshot.jpg" alt="Jacob Brown at the summit of Mt. Fuji" onClick={() => setShowLightbox(true)} style={{ width: "340px", height: "auto", objectFit: "cover", borderRadius: "4px", marginBottom: "32px", border: "1px solid rgba(0,0,0,0.08)", cursor: "pointer", transition: "transform 0.2s" }} onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.01)")} onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")} />
       {showLightbox && (
@@ -484,14 +339,14 @@ function About() {
       )}
       <div style={{ display: "flex", gap: "60px", flexWrap: "wrap", alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 400px" }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "16px", color: "#555", lineHeight: 1.8, marginBottom: "16px" }}>I'm Jacob Brown, a rising junior at UNC Chapel Hill pursuing a double major in Computer Science and English with a concentration in Creative Writing, graduating in 2027. I recently completed a semester abroad in Dublin, Ireland, where I built apps on cross-functional teams and studied entrepreneurship.</p>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "16px", color: "#555", lineHeight: 1.8, marginBottom: "16px" }}>At UNC, I'm a UX Developer on App Team and a UI/UX Designer with CS + Social Good, where I design websites and apps for local nonprofits. I'm also a UI/UX Designer for Invictus Bakery, a NYC-based nonprofit, where I'm designing their internal operations dashboard and helping build out their contractor pipeline. I've also won "Most Creative Design" at hackathons and placed <a href="https://www.solhacks.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#1a1a1a", textDecoration: "underline" }}>third at SolHacks 2025</a> building React/Next.js apps.</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "16px", color: "#555", lineHeight: 1.8, marginBottom: "16px" }}>I'm Jacob Brown, a junior at UNC Chapel Hill pursuing a double major in Computer Science and English with a concentration in Creative Writing, graduating in 2027. I recently completed a semester abroad in Dublin, Ireland, where I built apps on cross-functional teams and studied entrepreneurship.</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "16px", color: "#555", lineHeight: 1.8, marginBottom: "16px" }}>At UNC, I'm a UX Developer on App Team and a UI/UX Designer with CS + Social Good, where I design websites and apps for local nonprofits. I'm also the Product Manager for Invictus Bakery, a NYC-based nonprofit, where I started as the designer and now own the roadmap for their internal operations dashboard. I've also won "Most Creative Design" at hackathons and placed <a href="https://www.solhacks.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#1a1a1a", textDecoration: "underline" }}>third at SolHacks 2025</a> building React/Next.js apps.</p>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "16px", color: "#555", lineHeight: 1.8 }}>I care about making things that are creative, perspicuous, and awesome. When I'm not designing, I'm writing, reading, or traveling. The picture of me is at the top of Mount Fuji while visiting Japan.</p>
         </div>
         <div style={{ flex: "0 0 auto" }}>
-          {[{ label: "Design", items: "Figma, Wireframing, Prototyping, Product Design, User Research, Information Architecture" }, { label: "Development", items: "React, Next.js, HTML/CSS, JavaScript, Java, Python, Git" }, { label: "Methods", items: "Agile, Design Critiques, Usability Testing, Cross-Functional Collaboration" }].map((s) => (
+          {[{ label: "Product", items: "User Research, User Stories, Roadmapping, Backlog Management, Release Planning" }, { label: "Design", items: "Figma, Wireframing, Prototyping, Product Design, User Research, Information Architecture" }, { label: "Development", items: "React, Next.js, HTML/CSS, JavaScript, Java, Python, Git" }, { label: "Methods", items: "Agile, Design Critiques, Usability Testing, Cross-Functional Collaboration" }].map((s) => (
             <div key={s.label} style={{ marginBottom: "24px" }}>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", color: "#999", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "6px" }}>{s.label}</p>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", color: "#999", marginBottom: "6px" }}>{s.label}</p>
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", color: "#555", lineHeight: 1.6, maxWidth: "240px" }}>{s.items}</p>
             </div>
           ))}
@@ -503,71 +358,49 @@ function About() {
 
 function Contact() {
   return (
-    <section id="contact" style={{ padding: "80px 32px 120px", maxWidth: "900px", margin: "0 auto", borderTop: "1px solid rgba(0,0,0,0.06)" }}>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "13px", color: "#999", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "12px", fontWeight: 500 }}>Contact</p>
-      <h2 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: "clamp(28px, 5vw, 40px)", color: "#1a1a1a", marginBottom: "24px", fontWeight: 400 }}>Let's connect</h2>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "16px", color: "#555", lineHeight: 1.8, marginBottom: "32px", maxWidth: "500px" }}>I'm currently looking for a UX Design internship for Summer 2027. If you'd like to chat about design, collaboration, or opportunities — I'd love to hear from you.</p>
-      <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
-        {[{ label: "Email", value: "fillerjwbrown@gmail.com", href: "mailto:fillerjwbrown@gmail.com" }, { label: "LinkedIn", value: "jake-brown-74a133278", href: "https://www.linkedin.com/in/jake-brown-74a133278/" }, { label: "Phone", value: "(910) 685-5066", href: "tel:9106855066" }].map((c) => (
-          <a key={c.label} href={c.href} target={c.label === "LinkedIn" ? "_blank" : undefined} rel={c.label === "LinkedIn" ? "noopener noreferrer" : undefined} style={{ textDecoration: "none", padding: "16px 24px", border: "1px solid rgba(0,0,0,0.1)", transition: "all 0.2s", flex: "1 1 180px" }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#1a1a1a"; e.currentTarget.style.background = "#1a1a1a"; e.currentTarget.querySelector("p:last-child").style.color = "#fff"; e.currentTarget.querySelector("p:first-child").style.color = "rgba(255,255,255,0.5)"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(0,0,0,0.1)"; e.currentTarget.style.background = "transparent"; e.currentTarget.querySelector("p:last-child").style.color = "#1a1a1a"; e.currentTarget.querySelector("p:first-child").style.color = "#999"; }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "11px", color: "#999", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "4px", transition: "color 0.2s" }}>{c.label}</p>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "14px", color: "#1a1a1a", fontWeight: 500, transition: "color 0.2s" }}>{c.value}</p>
-          </a>
-        ))}
-      </div>
+    <section id="contact" className="contact">
+      <a href="mailto:fillerjwbrown@gmail.com">fillerjwbrown@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jake-brown-74a133278/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="tel:+19106855066">(910) 685-5066</a>
     </section>
   );
 }
 
-// ============================================================
-// MAIN APP
-// ============================================================
+// Pages live in the URL (#/about, #/resume, #/project/id), so links and the back button work.
+const readRoute = () => window.location.hash.replace(/^#\/?/, "").split("/");
 
 export default function Portfolio() {
-  // view: { type: "home" } | { type: "project", project }
-  const [view, setView] = useState({ type: "home" });
-  const [activeSection, setActiveSection] = useState("hero");
-  const isHome = view.type === "home";
-
-  const goHome = (sectionId = "work") => {
-    setView({ type: "home" });
-    setTimeout(() => { const el = document.getElementById(sectionId); if (el) el.scrollIntoView({ behavior: "instant" }); }, 50);
-  };
-  const navigateTo = (id) => { if (!isHome) { goHome(id); return; } const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth" }); };
-
+  const [[page, id], setRoute] = useState(readRoute);
   useEffect(() => {
-    if (!isHome) return;
-    const sections = ["hero", "work", "about", "contact"];
-    const observer = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) setActiveSection(e.target.id); }); }, { threshold: 0.3 });
-    sections.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
-    return () => observer.disconnect();
-  }, [isHome]);
+    const onChange = () => { setRoute(readRoute()); window.scrollTo({ top: 0, behavior: "instant" }); };
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+
+  const project = page === "project" && PROJECTS.find((p) => p.id === id);
+  const current = page === "about" || page === "resume" ? page : "home";
+  const open = (p) => { window.location.hash = `/project/${p.id}`; };
 
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap');
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { background: #FCFBF9; -webkit-font-smoothing: antialiased; }
-        ::selection { background: rgba(26,26,26,0.12); }
-        @media (max-width: 768px) { .desktop-nav { display: none !important; } .mobile-nav-toggle { display: block !important; } .card-preview { display: none !important; } .row-tags { display: none !important; } }
-        @media (min-width: 769px) { .mobile-nav-toggle { display: none !important; } }
+        body { background: #FCFBF9; -webkit-font-smoothing: antialiased; font-family: 'DM Sans', sans-serif; }
       `}</style>
-      {isHome && <Nav activeSection={activeSection} onNavigate={navigateTo} />}
-      {view.type === "project" && (
-        <CaseStudy
-          key={view.project.id}
-          project={view.project}
-          onBack={() => goHome("work")}
-        />
+      {project ? (
+        <>
+          <CaseStudy key={project.id} project={project} onBack={() => { window.location.hash = "/"; }} />
+        </>
+      ) : (
+        <>
+          <Masthead page={current} />
+          {current === "home" && <main><WallWork projects={PROJECTS} layout={HOME_LAYOUT} onOpen={open} /></main>}
+          {current === "about" && <main className="page"><About /></main>}
+          {current === "resume" && <Resume />}
+          <Contact />
+          <footer style={{ padding: "24px 32px", textAlign: "center" }}><p style={{ fontSize: "12px", color: "#999" }}>© 2026 Jacob Brown</p></footer>
+        </>
       )}
-      {isHome && (
-        <main><Hero onNavigate={navigateTo} /><WorkSection onProjectClick={(project) => setView({ type: "project", project })} /><About /><Contact /></main>
-      )}
-      {isHome && <footer style={{ padding: "24px 32px", textAlign: "center", borderTop: "1px solid rgba(0,0,0,0.04)" }}><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "12px", color: "#bbb" }}>© 2026 Jacob Brown. Designed & built with care.</p></footer>}
     </>
   );
 }
